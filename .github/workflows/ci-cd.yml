@@ -1,0 +1,58 @@
+name: Inventory CI and Delivery
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run test:api
+      - run: npm run test:mobile
+      - run: npm test -- --watch=false --browsers=ChromeHeadless
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build -- --configuration=production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: farmastock-web-${{ github.sha }}
+          path: dist/farmastock/browser
+          if-no-files-found: error
+          retention-days: 7
+  docker:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: farmastock:${{ github.sha }}
+          load: true
+      - name: Package tested container for delivery
+        run: docker save farmastock:${{ github.sha }} -o farmastock-image.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: farmastock-container-${{ github.sha }}
+          path: farmastock-image.tar
+          if-no-files-found: error
+          retention-days: 7

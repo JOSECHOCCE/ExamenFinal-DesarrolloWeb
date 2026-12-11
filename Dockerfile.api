@@ -1,0 +1,11 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY --chown=node:node api ./api
+COPY --chown=node:node packages/shared ./packages/shared
+RUN mkdir -p /app/api/data && chown node:node /app/api/data
+USER node
+ENV HOST=0.0.0.0 PORT=3000
+EXPOSE 3000
+VOLUME ["/app/api/data"]
+HEALTHCHECK --interval=30s --timeout=3s CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+CMD ["node", "api/server.mjs"]

@@ -1,0 +1,29 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-lab-admin-local}
+      OPERATOR_TOKEN: ${OPERATOR_TOKEN:-lab-operator-local}
+      CORS_ORIGINS: http://localhost:8080,http://localhost:4200
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - inventory-data:/app/api/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  inventory-data:

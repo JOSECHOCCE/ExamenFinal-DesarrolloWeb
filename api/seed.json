@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "products": [
+    { "id": "p-paracetamol", "sku": "MED-4821", "codigoBarras": "7750001000011", "nombre": "Paracetamol 500 mg", "categoria": "Medicamentos", "costoCompra": 2.5, "precioVenta": 4.5, "stockMinimo": 20, "esPerecedero": true, "fechaVencimiento": "2030-12-31", "activo": true },
+    { "id": "p-ibuprofen", "sku": "MED-4822", "codigoBarras": "7750001000028", "nombre": "Ibuprofeno 400 mg", "categoria": "Medicamentos", "costoCompra": 3.2, "precioVenta": 6, "stockMinimo": 15, "esPerecedero": true, "fechaVencimiento": "2030-11-30", "activo": true },
+    { "id": "p-amoxicillin", "sku": "MED-4823", "codigoBarras": "7750001000035", "nombre": "Amoxicilina 500 mg", "categoria": "Medicamentos", "costoCompra": 8, "precioVenta": 12, "stockMinimo": 12, "esPerecedero": true, "fechaVencimiento": "2030-10-31", "activo": true },
+    { "id": "p-vitamin", "sku": "VIT-1001", "codigoBarras": "7750001000042", "nombre": "Vitamina C 1000 mg", "categoria": "Vitaminas", "costoCompra": 10, "precioVenta": 18, "stockMinimo": 10, "esPerecedero": true, "fechaVencimiento": "2030-09-30", "activo": true },
+    { "id": "p-gauze", "sku": "INS-1001", "codigoBarras": "7750001000059", "nombre": "Gasas estériles 10 unidades", "categoria": "Insumos", "costoCompra": 3, "precioVenta": 5.5, "stockMinimo": 20, "esPerecedero": false, "fechaVencimiento": null, "activo": true },
+    { "id": "p-alcohol", "sku": "HIG-1001", "codigoBarras": "7750001000066", "nombre": "Alcohol medicinal 70% 250 ml", "categoria": "Higiene", "costoCompra": 4, "precioVenta": 7, "stockMinimo": 12, "esPerecedero": false, "fechaVencimiento": null, "activo": true },
+    { "id": "p-thermometer", "sku": "EQU-1001", "codigoBarras": "7750001000073", "nombre": "Termómetro digital clínico", "categoria": "Equipos", "costoCompra": 12, "precioVenta": 22, "stockMinimo": 5, "esPerecedero": false, "fechaVencimiento": null, "activo": true },
+    { "id": "p-sunscreen", "sku": "DER-1001", "codigoBarras": "7750001000080", "nombre": "Protector solar FPS 50", "categoria": "Dermocosmética", "costoCompra": 24, "precioVenta": 38, "stockMinimo": 8, "esPerecedero": true, "fechaVencimiento": "2030-08-31", "activo": true }
+  ],
+  "movements": [
+    { "id": "m-opening-1", "productId": "p-paracetamol", "tipo": "entrada", "cantidad": 65, "lote": "PAR-2026-A", "motivo": "Opening balance", "operationId": "seed-1", "createdAt": "2026-12-01T08:00:00.000Z", "reversaDe": null, "asignaciones": [] },
+    { "id": "m-opening-2", "productId": "p-ibuprofen", "tipo": "entrada", "cantidad": 8, "lote": "IBU-2026-A", "motivo": "Opening balance", "operationId": "seed-2", "createdAt": "2026-12-01T08:01:00.000Z", "reversaDe": null, "asignaciones": [] },
+    { "id": "m-opening-3", "productId": "p-amoxicillin", "tipo": "entrada", "cantidad": 24, "lote": "AMO-2026-A", "motivo": "Opening balance", "operationId": "seed-3", "createdAt": "2026-12-01T08:02:00.000Z", "reversaDe": null, "asignaciones": [] },
+    { "id": "m-opening-4", "productId": "p-vitamin", "tipo": "entrada", "cantidad": 7, "lote": "VIT-2026-A", "motivo": "Opening balance", "operationId": "seed-4", "createdAt": "2026-12-01T08:03:00.000Z", "reversaDe": null, "asignaciones": [] },
+    { "id": "m-opening-5", "productId": "p-gauze", "tipo": "entrada", "cantidad": 50, "lote": "GAS-2026-A", "motivo": "Opening balance", "operationId": "seed-5", "createdAt": "2026-12-01T08:04:00.000Z", "reversaDe": null, "asignaciones": [] },
+    { "id": "m-opening-6", "productId": "p-alcohol", "tipo": "entrada", "cantidad": 10, "lote": "ALC-2026-A", "motivo": "Opening balance", "operationId": "seed-6", "createdAt": "2026-12-01T08:05:00.000Z", "reversaDe": null, "asignaciones": [] },
+    { "id": "m-opening-7", "productId": "p-thermometer", "tipo": "entrada", "cantidad": 15, "lote": "TER-2026-A", "motivo": "Opening balance", "operationId": "seed-7", "createdAt": "2026-12-01T08:06:00.000Z", "reversaDe": null, "asignaciones": [] },
+    { "id": "m-opening-8", "productId": "p-sunscreen", "tipo": "entrada", "cantidad": 6, "lote": "DER-2026-A", "motivo": "Opening balance", "operationId": "seed-8", "createdAt": "2026-12-01T08:07:00.000Z", "reversaDe": null, "asignaciones": [] }
+  ],
+  "suppliers": [
+    { "id": "s-distributor", "nombre": "Distribuidora Farmacéutica Central", "contacto": "ventas@example.test" },
+    { "id": "s-health", "nombre": "Suministros Salud Integral", "contacto": "pedidos@example.test" }
+  ],
+  "counts": []
+}

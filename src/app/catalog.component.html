@@ -1,0 +1,31 @@
+<div class="page-heading"><div><span class="eyebrow">CONTROL Y TRAZABILIDAD</span><h1>Catálogo de productos</h1><p>Todo su inventario, en un solo lugar.</p></div><button mat-flat-button (click)="open()" [disabled]="!auth.isAdmin"><span aria-hidden="true">＋</span> Nuevo producto</button></div>
+<div class="metric-grid">
+  <article class="metric"><span class="metric-icon blue" aria-hidden="true">▦</span><div><span>Productos en esta vista</span><strong>{{ data.data.length }}</strong></div></article>
+  <article class="metric"><span class="metric-icon amber" aria-hidden="true">!</span><div><span>Requieren reposición</span><strong>{{ criticalCount }} <small>productos</small></strong></div></article>
+  <article class="metric"><span class="metric-icon teal" aria-hidden="true">▤</span><div><span>Existencias en esta vista</span><strong>{{ unitCount }} <small>unidades</small></strong></div></article>
+</div>
+@if (success) { <div class="alert success" role="status">{{ success }}</div> }
+@if (error) { <div class="alert error" role="alert">{{ error }} <button mat-button (click)="refresh.next(refresh.value + 1)">Reintentar</button></div> }
+<section class="surface" aria-label="Catálogo de productos">
+  <div class="section-top"><div><h2>Inventario general</h2><p>Consulte, organice y mantenga sus productos al día.</p></div><span class="count-chip">{{ data.data.length }} productos</span></div>
+  <div class="filters">
+    <mat-form-field appearance="outline" class="search-field"><mat-label>Buscar producto</mat-label><span matTextPrefix aria-hidden="true" class="search-symbol">⌕&nbsp;</span><input matInput [formControl]="search" placeholder="Nombre, SKU o código de barras"><button *ngIf="search.value" mat-icon-button matSuffix (click)="search.setValue('')" aria-label="Limpiar búsqueda">×</button></mat-form-field>
+    <mat-form-field appearance="outline"><mat-label>Categoría</mat-label><mat-select [formControl]="category"><mat-option value="">Todas las categorías</mat-option>@for (item of categories; track item) { <mat-option [value]="item">{{ item }}</mat-option> }</mat-select></mat-form-field>
+    <mat-slide-toggle [formControl]="critical">Solo stock crítico</mat-slide-toggle>
+  </div>
+  <div class="progress-slot">@if (loading) { <mat-progress-bar mode="indeterminate" aria-label="Cargando productos" /> }</div>
+  <div class="table-scroll" [attr.aria-busy]="loading">
+    <table mat-table [dataSource]="data">
+      <ng-container matColumnDef="producto"><th mat-header-cell *matHeaderCellDef>PRODUCTO</th><td mat-cell *matCellDef="let p"><div class="product-cell"><span class="product-symbol" aria-hidden="true">✚</span><div><strong>{{ p.nombre }}</strong><span class="product-code">{{ p.sku }} <span>· {{ p.codigoBarras }}</span></span></div></div></td></ng-container>
+      <ng-container matColumnDef="categoria"><th mat-header-cell *matHeaderCellDef>CATEGORÍA</th><td mat-cell *matCellDef="let p"><span class="category-pill">{{ p.categoria }}</span></td></ng-container>
+      <ng-container matColumnDef="precio"><th mat-header-cell *matHeaderCellDef>PRECIO DE VENTA</th><td mat-cell *matCellDef="let p" class="money">{{ p.precioVenta | currency:'PEN':'S/ ':'1.2-2' }}</td></ng-container>
+      <ng-container matColumnDef="stock"><th mat-header-cell *matHeaderCellDef>EXISTENCIAS</th><td mat-cell *matCellDef="let p"><strong>{{ p.stockActual }}</strong><span class="cell-sub">Mínimo: {{ p.stockMinimo }}</span></td></ng-container>
+      <ng-container matColumnDef="estado"><th mat-header-cell *matHeaderCellDef>ESTADO</th><td mat-cell *matCellDef="let p"><span class="stock-badge" [class.critical]="p.stockActual <= p.stockMinimo"><span aria-hidden="true">●</span> {{ p.stockActual <= p.stockMinimo ? 'Stock crítico' : 'Disponible' }}</span></td></ng-container>
+      <ng-container matColumnDef="acciones"><th mat-header-cell *matHeaderCellDef>ACCIONES</th><td mat-cell *matCellDef="let p"><div class="row-actions"><button mat-button (click)="open(p)" [disabled]="!auth.isAdmin" [attr.aria-label]="'Editar ' + p.nombre">Editar</button><button mat-button (click)="deactivate(p)" [disabled]="!auth.isAdmin" [attr.aria-label]="'Desactivar ' + p.nombre">Desactivar</button></div></td></ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr><tr mat-row *matRowDef="let row; columns: columns"></tr>
+      <tr class="mat-row" *matNoDataRow><td class="empty-state" [attr.colspan]="columns.length"><strong>{{ loading ? 'Cargando inventario…' : error ? 'Inventario no disponible' : 'No se encontraron productos' }}</strong><p>{{ loading ? 'Consultando el servidor.' : 'Cambie los filtros o registre un nuevo producto.' }}</p></td></tr>
+    </table>
+  </div>
+  <mat-paginator [pageSize]="8" [pageSizeOptions]="[8, 16, 32]" showFirstLastButtons aria-label="Paginación del catálogo" />
+</section>
+<p class="footnote"><span aria-hidden="true">ⓘ</span> Las existencias se actualizan automáticamente con cada movimiento. El stock crítico incluye el mínimo definido.</p>

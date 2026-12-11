@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.angular/
+coverage/
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+.env
+.env.*
+!.env.example
+api/data/
+output/
+tmp/
+*.log
+*.zip

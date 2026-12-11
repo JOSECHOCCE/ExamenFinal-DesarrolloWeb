@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "FarmaStock Operador",
+    "slug": "farmastock-operador",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": { "package": "pe.edu.farmastock.operador" },
+    "plugins": [["expo-camera", {"cameraPermission": "Permitir escanear los códigos de productos para el conteo físico."}]]
+  }
+}
